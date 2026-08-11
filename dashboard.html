@@ -1,0 +1,100 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Dashboard — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <span class="eyebrow">Welcome back</span>
+    <h1>{{ user.username }}'s desk</h1>
+  </div>
+  <a href="{% url 'subject_create' %}" class="btn btn--primary">+ New subject</a>
+</section>
+
+<section class="stat-row">
+  <div class="stat-card">
+    <span class="stat-number">{{ subjects.count }}</span>
+    <span class="stat-label">subjects</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">{{ total_cards }}</span>
+    <span class="stat-label">flashcards</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">{{ mastered }}</span>
+    <span class="stat-label">mastered</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-number">{{ total_minutes }}</span>
+    <span class="stat-label">minutes studied</span>
+  </div>
+</section>
+
+<section class="dash-columns">
+  <div class="dash-main">
+    <h2>Your subjects</h2>
+    {% if subjects %}
+      <div class="subject-grid">
+        {% for subject in subjects %}
+          <a href="{% url 'subject_detail' subject.pk %}" class="subject-card" style="--accent: {{ subject.color }}">
+            <div class="subject-card-top">
+              <span class="subject-swatch"></span>
+              <h3>{{ subject.name }}</h3>
+            </div>
+            <div class="subject-meta">
+              <span>{{ subject.flashcard_count }} card{{ subject.flashcard_count|pluralize }}</span>
+              <span>{{ subject.mastery_percent }}% mastered</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-bar-fill" style="width: {{ subject.mastery_percent }}%"></div>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>No subjects yet. Add one to start turning notes into flashcards.</p>
+        <a href="{% url 'subject_create' %}" class="btn btn--primary">Add your first subject</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <aside class="dash-side">
+    <div class="panel timer-panel">
+      <h2>Focus timer</h2>
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-controls">
+        <button type="button" class="btn btn--small" id="timerStart">Start</button>
+        <button type="button" class="btn btn--small btn--ghost" id="timerReset">Reset</button>
+      </div>
+      <p class="timer-hint">Runs a 25-minute Pomodoro block. When it finishes, log it to a subject below.</p>
+
+      {% if subjects %}
+        <form method="post" action="{% url 'log_session' %}" class="log-form">
+          {% csrf_token %}
+          <label for="id_subject">Log a session</label>
+          <select name="subject" id="id_subject" required>
+            {% for subject in subjects %}
+              <option value="{{ subject.pk }}">{{ subject.name }}</option>
+            {% endfor %}
+          </select>
+          <input type="number" name="duration_minutes" id="durationInput" value="25" min="1" max="240" required>
+          <button type="submit" class="btn btn--small btn--primary">Log minutes</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <div class="panel">
+      <h2>Recent sessions</h2>
+      {% if recent_sessions %}
+        <ul class="session-list">
+          {% for s in recent_sessions %}
+            <li><span>{{ s.subject.name }}</span><span class="mono">{{ s.duration_minutes }} min</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="muted-small">No sessions logged yet.</p>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'buddy/base.html' %}
+{% block title %}{{ subject.name }} — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="page-head" style="--accent: {{ subject.color }}">
+  <div>
+    <span class="eyebrow">Subject</span>
+    <h1>{{ subject.name }}</h1>
+    <div class="subject-meta subject-meta--wide">
+      <span>{{ flashcards.count }} flashcard{{ flashcards.count|pluralize }}</span>
+      <span>{{ subject.mastery_percent }}% mastered</span>
+      <span>{{ subject.total_study_minutes }} min studied</span>
+    </div>
+  </div>
+  <div class="page-head-actions">
+    {% if flashcards.count > 1 %}
+      <a href="{% url 'flashcard_study' subject.pk %}" class="btn btn--primary">Study flashcards</a>
+      <a href="{% url 'quiz_generate' subject.pk %}" class="btn btn--ghost">Generate quiz</a>
+    {% endif %}
+    <a href="{% url 'subject_delete' subject.pk %}" class="btn btn--danger-ghost">Delete subject</a>
+  </div>
+</section>
+
+<section class="two-col">
+  <div>
+    <div class="section-heading">
+      <h2>Notes</h2>
+      <a href="{% url 'note_create' subject.pk %}" class="link-cta">+ Add note</a>
+    </div>
+    {% if notes %}
+      <div class="note-list">
+        {% for note in notes %}
+          <div class="note-card">
+            <div class="note-card-head">
+              <h3>{{ note.title }}</h3>
+              <form action="{% url 'generate_flashcards' note.pk %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn--small btn--primary">✨ Generate flashcards</button>
+              </form>
+            </div>
+            <p class="note-preview">{{ note.content|truncatewords:35 }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state empty-state--small">
+        <p>No notes yet. Paste your first set of notes to generate flashcards from them.</p>
+        <a href="{% url 'note_create' subject.pk %}" class="btn btn--primary">Add a note</a>
+      </div>
+    {% endif %}
+
+    {% if quizzes %}
+      <div class="section-heading">
+        <h2>Quizzes</h2>
+      </div>
+      <ul class="quiz-list">
+        {% for quiz in quizzes %}
+          <li>
+            <a href="{% url 'quiz_take' quiz.pk %}">{{ quiz.title }}</a>
+            <span class="mono">best {{ quiz.best_score }}%</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+  <div>
+    <div class="section-heading">
+      <h2>Flashcards</h2>
+      <a href="{% url 'flashcard_create' subject.pk %}" class="link-cta">+ Add manually</a>
+    </div>
+    {% if flashcards %}
+      <ul class="flashcard-mini-list">
+        {% for card in flashcards %}
+          <li class="flashcard-mini flashcard-mini--{{ card.confidence }}">
+            <div>
+              <p class="fc-q">{{ card.question }}</p>
+              <p class="fc-a">{{ card.answer }}</p>
+            </div>
+            <form action="{% url 'flashcard_delete' card.pk %}" method="post" class="fc-delete">
+              {% csrf_token %}
+              <button type="submit" aria-label="Delete flashcard">×</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state empty-state--small">
+        <p>No flashcards yet — generate them from a note, or add one manually.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

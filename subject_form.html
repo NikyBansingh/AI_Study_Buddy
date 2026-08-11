@@ -1,0 +1,27 @@
+{% extends 'buddy/base.html' %}
+{% block title %}New subject — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>New subject</h1>
+  <p class="muted-small">A subject is a deck — a course, a topic, whatever you're currently studying.</p>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <label for="id_name">Subject name</label>
+    {{ form.name }}
+
+    <label>Colour</label>
+    <div class="swatch-row">
+      {% for radio in form.color %}
+        <label class="swatch-option">
+          {{ radio.tag }}
+          <span class="swatch-preview" style="background:{{ radio.data.value }}"></span>
+          <span class="swatch-name">{{ radio.choice_label }}</span>
+        </label>
+      {% endfor %}
+    </div>
+
+    <button type="submit" class="btn btn--primary">Create subject</button>
+  </form>
+</section>
+{% endblock %}

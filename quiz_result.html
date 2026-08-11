@@ -1,0 +1,30 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Results — {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<section class="form-page form-page--wide">
+  <span class="eyebrow">{{ quiz.subject.name }}</span>
+  <h1>You scored {{ score }}%</h1>
+  <p class="muted-small">{{ correct }} of {{ total }} correct · best score for this quiz: {{ quiz.best_score }}%</p>
+
+  <div class="result-list">
+    {% for r in results %}
+      <div class="result-item result-item--{% if r.is_correct %}correct{% else %}incorrect{% endif %}">
+        <p class="fc-q">{{ r.question.prompt }}</p>
+        <p class="mono">
+          your answer:
+          {% for letter, label in r.question.options %}{% if letter == r.chosen %}{{ label }}{% endif %}{% endfor %}
+          {% if not r.is_correct %}
+            — correct: {% for letter, label in r.question.options %}{% if letter == r.question.correct_option %}{{ label }}{% endif %}{% endfor %}
+          {% endif %}
+        </p>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="hero-actions">
+    <a href="{% url 'quiz_generate' quiz.subject.pk %}" class="btn btn--primary">Generate a new quiz</a>
+    <a href="{% url 'subject_detail' quiz.subject.pk %}" class="btn btn--ghost">Back to {{ quiz.subject.name }}</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Add note — {{ subject.name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <span class="eyebrow">{{ subject.name }}</span>
+  <h1>Add a note</h1>
+  <p class="muted-small">Write in full sentences — the flashcard generator looks for key terms within each sentence, so more context means better cards.</p>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <label for="id_title">Title</label>
+    {{ form.title }}
+    <label for="id_content">Notes</label>
+    {{ form.content }}
+    <button type="submit" class="btn btn--primary">Save note</button>
+  </form>
+</section>
+{% endblock %}

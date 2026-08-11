@@ -1,0 +1,26 @@
+{% extends 'buddy/base.html' %}
+{% block title %}{{ quiz.title }}{% endblock %}
+
+{% block content %}
+<section class="form-page form-page--wide">
+  <span class="eyebrow">{{ quiz.subject.name }}</span>
+  <h1>{{ quiz.title }}</h1>
+  <p class="muted-small">Answer every question, then submit to see your score.</p>
+
+  <form method="post" action="{% url 'quiz_submit' quiz.pk %}" class="quiz-form">
+    {% csrf_token %}
+    {% for question in questions %}
+      <fieldset class="quiz-question">
+        <legend>{{ forloop.counter }}. {{ question.prompt }}</legend>
+        {% for letter, label in question.options %}
+          <label class="quiz-option">
+            <input type="radio" name="question_{{ question.pk }}" value="{{ letter }}" required>
+            <span>{{ label }}</span>
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% endfor %}
+    <button type="submit" class="btn btn--primary">Submit quiz</button>
+  </form>
+</section>
+{% endblock %}

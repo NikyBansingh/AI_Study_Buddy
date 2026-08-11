@@ -1,0 +1,79 @@
+{% extends 'buddy/base.html' %}
+{% block title %}AI Study Buddy — turn notes into flashcards{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">Paste notes. Get flashcards. Ace the quiz.</span>
+    <h1>Your notes already contain<br>the quiz you're avoiding.</h1>
+    <p class="hero-sub">
+      AI Study Buddy reads your pasted notes, pulls out the terms worth knowing,
+      and turns them into flashcards and multiple-choice quizzes automatically —
+      so review sessions take minutes to set up, not hours.
+    </p>
+    <div class="hero-actions">
+      <a href="{% url 'signup' %}" class="btn btn--primary">Start studying free</a>
+      <a href="{% url 'login' %}" class="btn btn--ghost">I have an account</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>3</strong><span>steps: paste, generate, review</span></div>
+      <div><strong>0</strong><span>manual flashcard writing</span></div>
+      <div><strong>∞</strong><span>subjects &amp; decks</span></div>
+    </div>
+  </div>
+
+  <div class="hero-demo">
+    <p class="hero-demo-label">try it — click the card</p>
+    <div class="demo-card" id="demoCard" tabindex="0" role="button" aria-label="Flip flashcard">
+      <div class="demo-card-inner">
+        <div class="demo-card-face demo-card-front">
+          <span class="demo-card-tag">Cell Biology</span>
+          <p>The _____ is the powerhouse of the cell.</p>
+          <span class="demo-card-hint">tap to reveal</span>
+        </div>
+        <div class="demo-card-face demo-card-back">
+          <span class="demo-card-tag">Answer</span>
+          <p>Mitochondria</p>
+          <span class="demo-card-hint">tap to flip back</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <h2>How it works</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <span class="how-index">Paste</span>
+      <h3>Drop in your notes</h3>
+      <p>Copy lecture notes, a textbook summary, or your own recap into a subject. No formatting required.</p>
+    </div>
+    <div class="how-card">
+      <span class="how-index">Generate</span>
+      <h3>Let the engine work</h3>
+      <p>Study Buddy finds the key terms in each sentence and builds fill-in-the-blank flashcards automatically.</p>
+    </div>
+    <div class="how-card">
+      <span class="how-index">Review</span>
+      <h3>Flip, quiz, track mastery</h3>
+      <p>Flip through cards, rate your confidence, then generate a multiple-choice quiz when you're ready to test yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Flashcard decks per subject</h3>
+    <p>Keep every class or topic in its own deck, colour-coded so your dashboard stays legible.</p>
+  </div>
+  <div class="feature">
+    <h3>Auto-generated quizzes</h3>
+    <p>Turn any deck into a multiple-choice quiz — wrong answers are pulled from your own material, not generic filler.</p>
+  </div>
+  <div class="feature">
+    <h3>Focus timer &amp; progress log</h3>
+    <p>Log Pomodoro-style sessions per subject and watch total study time and mastery build up on your dashboard.</p>
+  </div>
+</section>
+{% endblock %}

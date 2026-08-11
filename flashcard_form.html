@@ -1,0 +1,17 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Add flashcard — {{ subject.name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <span class="eyebrow">{{ subject.name }}</span>
+  <h1>Add a flashcard</h1>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <label for="id_question">Question</label>
+    {{ form.question }}
+    <label for="id_answer">Answer</label>
+    {{ form.answer }}
+    <button type="submit" class="btn btn--primary">Save flashcard</button>
+  </form>
+</section>
+{% endblock %}

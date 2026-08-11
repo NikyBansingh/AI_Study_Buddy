@@ -1,0 +1,20 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Log in — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="form-page form-page--narrow">
+  <h1>Log in</h1>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <label for="id_username">Username</label>
+    {{ form.username }}
+    <label for="id_password">Password</label>
+    {{ form.password }}
+    {% if form.errors %}
+      <p class="form-error">Your username and password didn't match. Try again.</p>
+    {% endif %}
+    <button type="submit" class="btn btn--primary">Log in</button>
+  </form>
+  <p class="muted-small">No account yet? <a href="{% url 'signup' %}">Sign up</a>.</p>
+</section>
+{% endblock %}

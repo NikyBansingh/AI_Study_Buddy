@@ -1,0 +1,26 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Sign up — AI Study Buddy{% endblock %}
+
+{% block content %}
+<section class="form-page form-page--narrow">
+  <h1>Create your account</h1>
+  <form method="post" class="stack-form">
+    {% csrf_token %}
+    <label for="id_username">Username</label>
+    {{ form.username }}
+    <label for="id_email">Email (optional)</label>
+    {{ form.email }}
+    <label for="id_password1">Password</label>
+    {{ form.password1 }}
+    <label for="id_password2">Confirm password</label>
+    {{ form.password2 }}
+    {% for field in form %}
+      {% for error in field.errors %}
+        <p class="form-error">{{ error }}</p>
+      {% endfor %}
+    {% endfor %}
+    <button type="submit" class="btn btn--primary">Create account</button>
+  </form>
+  <p class="muted-small">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
+{% endblock %}

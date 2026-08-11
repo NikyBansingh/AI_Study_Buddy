@@ -1,0 +1,14 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Delete {{ label }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>Delete "{{ object }}"?</h1>
+  <p class="muted-small">This removes the {{ label }} and everything inside it. This can't be undone.</p>
+  <form method="post" class="hero-actions">
+    {% csrf_token %}
+    <button type="submit" class="btn btn--danger">Yes, delete</button>
+    <a href="{% url 'dashboard' %}" class="btn btn--ghost">Cancel</a>
+  </form>
+</section>
+{% endblock %}

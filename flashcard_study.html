@@ -1,0 +1,58 @@
+{% extends 'buddy/base.html' %}
+{% block title %}Study — {{ subject.name }}{% endblock %}
+
+{% block content %}
+<section class="study-page" style="--accent: {{ subject.color }}">
+  <div class="study-head">
+    <span class="eyebrow">{{ subject.name }}</span>
+    <h1>Study session</h1>
+    <p class="study-progress"><span id="studyPosition">1</span> / {{ cards|length }}</p>
+  </div>
+
+  {% if cards %}
+    <div class="study-card" id="studyCard" tabindex="0" role="button" aria-label="Flip flashcard">
+      <div class="study-card-inner" id="studyCardInner">
+        <div class="study-card-face study-card-front">
+          <span class="study-card-tag">Question</span>
+          <p id="studyQuestion"></p>
+          <span class="demo-card-hint">tap to reveal answer</span>
+        </div>
+        <div class="study-card-face study-card-back">
+          <span class="study-card-tag">Answer</span>
+          <p id="studyAnswer"></p>
+          <span class="demo-card-hint">tap to flip back</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="confidence-row">
+      <button type="button" class="confidence-btn confidence-btn--learning" data-level="learning">Still learning</button>
+      <button type="button" class="confidence-btn confidence-btn--mastered" data-level="mastered">Got it</button>
+    </div>
+
+    <div class="study-nav">
+      <button type="button" class="btn btn--ghost btn--small" id="studyPrev">← Previous</button>
+      <button type="button" class="btn btn--ghost btn--small" id="studyNext">Next →</button>
+    </div>
+
+    <a href="{% url 'subject_detail' subject.pk %}" class="link-cta link-cta--muted">Back to {{ subject.name }}</a>
+
+    <script id="studyData" type="application/json">
+      [
+        {% for card in cards %}
+          {"id": {{ card.pk }}, "question": "{{ card.question|escapejs }}", "answer": "{{ card.answer|escapejs }}"}{% if not forloop.last %},{% endif %}
+        {% endfor %}
+      ]
+    </script>
+  {% else %}
+    <p>No flashcards to study yet.</p>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.STUDY_MARK_URL_TEMPLATE = "{% url 'flashcard_mark' 0 %}";
+  window.CSRF_TOKEN = "{{ csrf_token }}";
+</script>
+{% endblock %}
